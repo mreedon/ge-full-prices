@@ -50,8 +50,10 @@ public class GeFullPricesPlugin extends Plugin
 
 	private static final int SLOTS = 8;
 
-	// What the game's short-number proc produces: 123.4k, 12m, 1.2b, 3t, with commas above 999
-	static final Pattern ABBREVIATED = Pattern.compile("^\\d{1,3}(,\\d{3})*(\\.\\d)?[kmbt] coins$");
+	// Any abbreviated price line: digits (commas/decimals allowed), a unit suffix, " coins".
+	// Rev 241 used a short-number proc (123.4k, 791m); rev 243 (2026-12-01) switched to
+	// the <long_0:scale_3_1> string tag, so the matcher no longer pins one exact shape.
+	static final Pattern ABBREVIATED = Pattern.compile("^\\d[\\d,.]*\\s?[A-Za-z]{1,2} coins$");
 
 	private static final int[] ITEMSINK_PRICE = {
 		VarPlayerID.GE_ITEMSINK_PRICE_LONG_0, VarPlayerID.GE_ITEMSINK_PRICE_LONG_1,

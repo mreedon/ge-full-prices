@@ -26,6 +26,17 @@ public class FormatTest
 	}
 
 	@Test
+	public void matchesTheRev243ScaleTagShapes()
+	{
+		// rev 243 formats with <long_0:scale_3_1>; exact output unconfirmed, so cover the likely shapes
+		assertTrue(abbreviated("791.0M coins"));
+		assertTrue(abbreviated("1.23B coins"));
+		assertTrue(abbreviated("100.0K coins"));
+		assertTrue(abbreviated("791 M coins"));
+		assertTrue(abbreviated("2.1bn coins"));
+	}
+
+	@Test
 	public void leavesExactAndOtherTextAlone()
 	{
 		assertFalse(abbreviated("7,809 coins"));
